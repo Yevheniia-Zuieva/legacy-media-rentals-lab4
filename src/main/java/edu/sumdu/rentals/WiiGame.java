@@ -1,6 +1,6 @@
 package edu.sumdu.rentals;
 
-public class WiiGame {
+public class WiiGame implements VideoGame {
     private static final double CONSOLE_RENTAL_COST = 29.99;
     private static final double CONSOLE_MODIFIER = 0.75;
     private static final int NUM_DAYS_BASE_PRICE = 4;
@@ -14,6 +14,7 @@ public class WiiGame {
         gameName = name;
     }
 
+    @Override
     public double getCharge(int daysRented, boolean consoleRented) {
         double result = BASE_PRICE;
         if (daysRented > NUM_DAYS_BASE_PRICE) {
@@ -26,6 +27,7 @@ public class WiiGame {
         return result;
     }
 
+    @Override
     public int getFrequentRenterPoints(int daysRented, boolean consoleRented) {
         if (consoleRented) {
             return FREQUENT_RENTER_POINTS + daysRented;
