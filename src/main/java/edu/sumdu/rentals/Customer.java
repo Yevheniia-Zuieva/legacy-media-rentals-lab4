@@ -40,7 +40,7 @@ public class Customer {
         }
 
         for (VideoGameRental rental : gameRentals) {
-            frequentRenterPoints += rental.getFrequentRenterPoints();
+            frequentRenterPoints = rental.getFrequentRenterPoints();
             result.append("\t")
                   .append(rental.getVideoGame())
                   .append("\t")
